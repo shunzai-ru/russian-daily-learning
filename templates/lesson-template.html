@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俄语学习 · 第 {{N}} 天</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f3ec;color:#222;line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 32px}
+  .nav{margin:0 0 12px;font-size:14px}
+  .nav a{color:#1e3a5f;text-decoration:none;font-weight:700}
+  .nav span{color:#999;margin:0 6px}
+  header{background:#1e3a5f;color:#fff;border-radius:16px;padding:24px 20px;text-align:center}
+  header h1{margin:0;font-size:26px;letter-spacing:1px}
+  header .date{margin:8px 0 0;font-size:15px;opacity:.9}
+  header .progress{display:inline-block;margin-top:14px;background:#ffb703;color:#1e3a5f;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px}
+  header .tip{margin:12px 0 0;font-size:13px;opacity:.85}
+  section{background:#fff;border-radius:16px;padding:20px;margin-top:16px}
+  h2{margin:0 0 6px;font-size:20px;color:#1e3a5f}
+  .sub{margin:0 0 14px;color:#666;font-size:13px}
+  h3{margin:18px 0 8px;font-size:16px;color:#b45309;border-bottom:1px solid #eee;padding-bottom:4px}
+  h3:first-of-type{margin-top:0}
+  .word{display:flex;gap:10px;align-items:baseline;padding:9px 2px;border-bottom:1px dashed #eee}
+  .word:last-child{border-bottom:none}
+  .ru{font-size:19px;font-weight:700;color:#1e3a5f;min-width:150px}
+  .pos{font-size:12px;color:#fff;background:#6b7f9e;border-radius:4px;padding:2px 6px;white-space:nowrap}
+  .zh{font-size:15px;color:#333}
+  .note{font-size:13px;color:#888;margin:8px 0 0}
+  .sent{padding:14px 0;border-bottom:1px solid #eee}
+  .sent:last-child{border-bottom:none}
+  .sent .num{font-weight:800;color:#b45309}
+  .sent .ru-sent{font-size:18px;font-weight:700;color:#1e3a5f;margin:4px 0}
+  .sent .zh-sent{font-size:15px}
+  .sent .gram{font-size:13px;color:#555;background:#fff7e6;border-left:3px solid #ffb703;padding:8px 10px;margin-top:8px}
+  .step{margin:10px 0}
+  .step b{color:#1e3a5f}
+  .preview{background:#eef4ff;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+  footer{text-align:center;color:#999;font-size:12px;margin-top:16px}
+  footer a{color:#1e3a5f;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="../index.html">← 返回合集</a><span>·</span><a href="day-{{N-1}}-{{PREV_DATE}}.html">← 上一天</a><span>·</span><a href="day-{{N+1}}-{{NEXT_DATE}}.html">下一天 →</a></nav>
+  <header>
+    <h1>俄语学习 · 第 {{N}} 天</h1>
+    <p class="date">{{DATE}}</p>
+    <div class="progress">累计 {{20N}} 词 / {{10N}} 句</div>
+    <p class="tip">{{主题一句话}}</p>
+  </header>
+  <section>
+    <h2>📖 单词 · 20 个新词</h2>
+    <p class="sub">重音规则：多音节词在重读元音上标 ́；单音节词不标重音；ё 本身已含重音，不再叠加。</p>
+    <h3>{{类名1}}</h3>
+    <!-- 每组5词，共4组=20词 -->
+    <div class="word"><span class="ru">{{сло́во}}</span><span class="pos">{{词性}}</span><span class="zh">{{中文释义}}</span></div>
+  </section>
+  <section>
+    <h2>💬 句子 · 10 个新句</h2>
+    <p class="sub">每句都给出俄语、中文和具体语法点。</p>
+    <!-- 共10句，编号1-10 -->
+    <div class="sent">
+      <span class="num">1.</span>
+      <div class="ru-sent">{{俄语句子，带重音}}</div>
+      <div class="zh-sent">{{中文翻译}}</div>
+      <div class="gram">语法点：{{逐成分说明格/时/体/词性}}</div>
+    </div>
+  </section>
+  <section>
+    <h2>🎤 练习与预告 · 约 6 分钟</h2>
+    <p class="sub">开口练，不用写。</p>
+    <div class="step"><b>第一步 · 朗读（2 分钟）：</b>{{20词与重点句朗读}}</div>
+    <div class="step"><b>第二步 · 替换成分（2 分钟）：</b>{{3处替换练习}}</div>
+    <div class="step"><b>第三步 · 脱稿说（2 分钟）：</b>{{凭记忆复述5句要点}}</div>
+    <div class="preview"><b>🔮 明日预告 · 第 {{N+1}} 天：</b>{{下一天主题与语法方向}}</div>
+  </section>
+  <nav class="nav"><a href="../index.html">← 返回合集</a><span>·</span><a href="day-{{N-1}}-{{PREV_DATE}}.html">← 上一天</a><span>·</span><a href="day-{{N+1}}-{{NEXT_DATE}}.html">下一天 →</a></nav>
+  <footer>俄语学习 · 第 {{N}} 天 · {{DATE}} · <a href="../index.html">返回合集</a></footer>
+</div>
+</body>
+</html>
